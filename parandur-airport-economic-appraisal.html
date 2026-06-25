@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parandur Airport — Independent Economic Appraisal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,400;0,72,500;0,72,600;0,72,700;1,72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --ink:#0F1B2E;
+  --ink-2:#16243A;
+  --ink-3:#1E3050;
+  --paper:#E9EAE1;
+  --paper-2:#F6F6F0;
+  --paper-3:#DEDFD4;
+  --ledger:#23272d;
+  --ledger-soft:#5b6066;
+  --teal:#1F6F5C;
+  --teal-soft:#DCEAE5;
+  --sienna:#B5591A;
+  --sienna-soft:#F3E3D2;
+  --clay:#92352A;
+  --clay-soft:#F1DDD8;
+  --gold:#9C7A2E;
+  --line:rgba(15,27,46,0.14);
+  --line-dark:rgba(233,234,225,0.14);
+  --radius:7px;
+  --serif:'Newsreader',Georgia,serif;
+  --sans:'IBM Plex Sans',-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--ink);
+  color:var(--ledger);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;}
+a{color:inherit;}
+
+/* ---------- Layout shell ---------- */
+.shell{display:flex;min-height:100vh;}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:var(--ink);
+  border-bottom:1px solid var(--line-dark);
+  color:var(--paper);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.04em;
+}
+.topbar .brand{display:flex;align-items:center;gap:10px;}
+.topbar .seal-mini{
+  width:22px;height:22px;border-radius:50%;border:1.4px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);
+  font-size:11px;color:var(--gold);
+}
+.topbar .status-pill{
+  background:var(--clay);color:var(--paper-2);
+  padding:3px 9px;border-radius:20px;font-size:10px;
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.topbar .menu-btn{
+  display:none;background:none;border:1px solid var(--line-dark);color:var(--paper);
+  padding:6px 10px;border-radius:5px;font-family:var(--mono);font-size:11px;cursor:pointer;
+}
+
+.sidenav{
+  width:268px;flex-shrink:0;
+  background:var(--ink);
+  color:var(--paper);
+  position:fixed;top:42px;bottom:0;left:0;
+  overflow-y:auto;
+  padding:22px 0 30px;
+  border-right:1px solid var(--line-dark);
+}
+.sidenav::-webkit-scrollbar{width:5px;}
+.sidenav::-webkit-scrollbar-thumb{background:var(--ink-3);}
+
+.sidenav .group-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:#8c97a8;padding:14px 22px 8px;
+}
+.sidenav a{
+  display:flex;gap:10px;align-items:baseline;
+  text-decoration:none;color:#c7ccd6;
+  font-size:12.5px;padding:7px 22px;
+  border-left:2px solid transparent;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.sidenav a .n{font-family:var(--mono);color:#5e6b80;font-size:11px;min-width:20px;}
+.sidenav a:hover{background:var(--ink-2);color:var(--paper);}
+.sidenav a.active{
+  background:var(--ink-2);color:var(--paper);border-left-color:var(--sienna);
+}
+.sidenav a.active .n{color:var(--sienna);}
+
+.main{
+  margin-left:268px;
+  flex:1;
+  padding-top:42px;
+  background:var(--paper);
+  min-width:0;
+}
+
+@media (max-width:920px){
+  .sidenav{
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    width:78vw;max-width:300px;z-index:60;top:42px;
+  }
+  .sidenav.open{transform:translateX(0);box-shadow:8px 0 24px rgba(0,0,0,.35);}
+  .main{margin-left:0;}
+  .topbar .menu-btn{display:inline-block;}
+}
+
+/* ---------- Section scaffolding ---------- */
+.section{
+  padding:54px 7vw 18px;
+  max-width:1180px;
+  margin:0 auto;
+  border-bottom:1px solid var(--line);
+}
+.section:last-of-type{border-bottom:none;}
+
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sienna);margin:0 0 10px;display:flex;align-items:center;gap:10px;
+}
+.eyebrow .num{
+  background:var(--ink);color:var(--paper);
+  padding:2px 8px;border-radius:3px;font-size:11px;
+}
+h1.title,h2.title{
+  font-family:var(--serif);font-weight:600;color:var(--ink);
+  margin:0 0 18px;line-height:1.12;
+}
+h1.title{font-size:clamp(30px,4.4vw,46px);}
+h2.title{font-size:clamp(24px,3.2vw,32px);}
+h3.sub{
+  font-family:var(--serif);font-weight:600;font-style:italic;color:var(--ink-3);
+  font-size:18px;margin:30px 0 10px;
+}
+p.lede{font-size:16.5px;color:#3a3f46;max-width:760px;}
+p{margin:0 0 14px;}
+.prose{max-width:760px;}
+.prose p{color:#3a3f46;}
+
+.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media (max-width:860px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* ---------- Cards / panels ---------- */
+.panel{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;
+}
+.panel-dark{
+  background:var(--ink-2);color:var(--paper);border-radius:var(--radius);padding:20px 22px;
+}
+.stat{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 18px;
+}
+.stat .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#73798a;margin-bottom:6px;}
+.stat .value{font-family:var(--serif);font-size:26px;color:var(--ink);font-weight:600;}
+.stat .delta{font-family:var(--mono);font-size:11px;margin-top:4px;}
+.stat .delta.pos{color:var(--teal);}
+.stat .delta.neg{color:var(--clay);}
+.stat .delta.warn{color:var(--sienna);}
+
+.chart-box{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px 10px;margin:18px 0;}
+.chart-box .chart-title{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#5b6066;margin-bottom:10px;}
+.chart-wrap{position:relative;height:300px;margin:4px 0 8px;}
+@media (max-width:600px){.chart-wrap{height:260px;}}
+.chart-cap{font-family:var(--mono);font-size:11px;color:#7d8392;margin-top:8px;}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;}
+table caption{text-align:left;font-family:var(--mono);font-size:11px;color:#73798a;margin-bottom:8px;}
+th{
+  text-align:left;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;
+  color:#5b6066;border-bottom:1.5px solid var(--ink);padding:8px 10px;
+}
+td{padding:9px 10px;border-bottom:1px solid var(--line);color:#2c2f35;}
+tr:last-child td{border-bottom:none;}
+td.num,th.num{text-align:right;font-family:var(--mono);}
+tr.hl td{background:var(--teal-soft);font-weight:600;}
+tr.hl-warn td{background:var(--sienna-soft);}
+
+/* ---------- Tags: fact / assumption / judgment ---------- */
+.tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 8px;border-radius:20px;margin:0 4px 4px 0;white-space:nowrap;
+}
+.tag.fact{background:var(--ink);color:var(--paper);}
+.tag.assumption{border:1px solid var(--sienna);color:var(--sienna);background:transparent;}
+.tag.judgment{border:1px solid var(--teal);color:var(--teal);background:transparent;}
+.tag-key{font-family:var(--mono);font-size:11px;color:#73798a;margin:14px 0 4px;}
+
+.callout{
+  border-left:3px solid var(--sienna);background:var(--sienna-soft);
+  padding:14px 18px;border-radius:0 6px 6px 0;margin:16px 0;font-size:14px;
+}
+.callout.teal{border-color:var(--teal);background:var(--teal-soft);}
+.callout.ink{border-color:var(--ink);background:#e2e3da;}
+.callout p:last-child{margin-bottom:0;}
+
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.pill{
+  font-family:var(--mono);font-size:11px;background:var(--paper-3);
+  padding:5px 11px;border-radius:20px;color:var(--ledger);
+}
+
+/* ---------- Stamp / seal ---------- */
+.stamp{
+  width:168px;height:168px;border-radius:50%;
+  border:3px solid currentColor;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;transform:rotate(-9deg);
+  font-family:var(--serif);
+  position:relative;flex-shrink:0;
+  opacity:.94;
+}
+.stamp::before{
+  content:'';position:absolute;inset:9px;border:1px solid currentColor;border-radius:50%;opacity:.55;
+}
+.stamp .s-top{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px;}
+.stamp .s-mid{font-size:19px;font-weight:700;line-height:1.15;padding:0 14px;}
+.stamp .s-bot{font-family:var(--mono);font-size:9px;letter-spacing:.1em;margin-top:5px;}
+.stamp.verdict-approve{color:var(--teal);}
+.stamp.verdict-reject{color:var(--clay);}
+.stamp.verdict-modify{color:var(--sienna);}
+
+/* ---------- Hero / exec summary ---------- */
+.hero{
+  background:linear-gradient(180deg,var(--ink) 0%,var(--ink-3) 100%);
+  color:var(--paper);
+  padding:60px 7vw 50px;
+  border-bottom:4px solid var(--sienna);
+}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sienna);margin-bottom:14px;}
+.hero h1{
+  font-family:var(--serif);font-size:clamp(32px,5vw,52px);font-weight:600;line-height:1.08;
+  margin:0 0 16px;max-width:880px;
+}
+.hero h1 em{font-style:italic;color:#c9d3e0;font-weight:500;}
+.hero .dek{font-size:16.5px;color:#cfd6e2;max-width:680px;margin-bottom:0;}
+.hero-grid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:34px;}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;}.hero-grid .stamp{margin:0 auto;}}
+
+.ledger-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:6px;overflow:hidden;}
+.ledger-strip .cell{background:var(--ink-2);padding:14px 16px;}
+.ledger-strip .cell .l{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8c97a8;margin-bottom:6px;}
+.ledger-strip .cell .v{font-family:var(--serif);font-size:22px;color:var(--paper);font-weight:600;}
+.ledger-strip .cell .v.neg{color:#e08a78;}
+.ledger-strip .cell .v.pos{color:#7fc4af;}
+@media (max-width:700px){.ledger-strip{grid-template-columns:repeat(2,1fr);}}
+
+/* ---------- Risk matrix ---------- */
+.risk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0;}
+.risk-cell{
+  aspect-ratio:1.3;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;text-align:center;padding:4px;color:rgba(0,0,0,.55);
+}
+.risk-axis-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:#73798a;text-align:center;}
+
+/* ---------- Devil's advocate ---------- */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.duel .side{padding:22px 24px;}
+.duel .side.for{background:var(--teal-soft);border-right:1px solid var(--line);}
+.duel .side.against{background:var(--clay-soft);}
+.duel h4{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px;}
+.duel .side.for h4{color:var(--teal);}
+.duel .side.against h4{color:var(--clay);}
+.duel ul{margin:0;padding-left:18px;}
+.duel li{margin-bottom:10px;font-size:13.8px;}
+@media (max-width:760px){.duel{grid-template-columns:1fr;}.duel .side.for{border-right:none;border-bottom:1px solid var(--line);}}
+
+/* ---------- Verdict Qs ---------- */
+.qa{border-top:1px solid var(--line);padding:18px 0;}
+.qa:first-child{border-top:none;}
+.qa .q{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink);margin-bottom:8px;}
+.qa .a-tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+
+footer.report-footer{
+  background:var(--ink);color:#9aa3b2;padding:40px 7vw 60px;font-size:12.5px;
+}
+footer.report-footer a{text-decoration:underline;}
+footer.report-footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px;}
+@media (max-width:760px){footer.report-footer .cols{grid-template-columns:1fr;}}
+footer.report-footer h5{color:var(--paper);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;}
+
+.scenario-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.scenario-tabs button{
+  font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;
+  background:var(--paper-3);border:1px solid var(--line);color:var(--ledger);
+  padding:7px 14px;border-radius:20px;cursor:pointer;
+}
+.scenario-tabs button.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+.source-note{font-family:var(--mono);font-size:11px;color:#8c97a8;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <button class="menu-btn" id="menuBtn">MENU</button>
+    <span class="seal-mini">P</span>
+    <span>PARANDUR APPRAISAL · TN, INDIA</span>
+  </div>
+  <span class="status-pill">Project Shelved · Jun 2026</span>
+</div>
+
+<div class="shell">
+<nav class="sidenav" id="sidenav">
+  <div class="group-label">Front Matter</div>
+  <a href="#exec" class="n-link"><span class="n">00</span> Executive Summary</a>
+  <div class="group-label">Panel Assessment</div>
+  <a href="#p1" class="n-link"><span class="n">01</span> Economic Need</a>
+  <a href="#p2" class="n-link"><span class="n">02</span> Cost–Benefit Analysis</a>
+  <a href="#p3" class="n-link"><span class="n">03</span> Regional Impact</a>
+  <a href="#p4" class="n-link"><span class="n">04</span> Employment</a>
+  <a href="#p5" class="n-link"><span class="n">05</span> Aviation Economics</a>
+  <a href="#p6" class="n-link"><span class="n">06</span> Urban Economics</a>
+  <a href="#p7" class="n-link"><span class="n">07</span> Industrial Policy</a>
+  <a href="#p8" class="n-link"><span class="n">08</span> Public Finance</a>
+  <a href="#p9" class="n-link"><span class="n">09</span> Environmental Economics</a>
+  <a href="#p10" class="n-link"><span class="n">10</span> Social Cost</a>
+  <a href="#p11" class="n-link"><span class="n">11</span> Risk Analysis</a>
+  <a href="#p12" class="n-link"><span class="n">12</span> Global Benchmarking</a>
+  <a href="#p13" class="n-link"><span class="n">13</span> Scenario Analysis</a>
+  <a href="#p14" class="n-link"><span class="n">14</span> Devil's Advocate</a>
+  <a href="#p15" class="n-link"><span class="n">15</span> Final Verdict</a>
+  <div class="group-label">Back Matter</div>
+  <a href="#sources" class="n-link"><span class="n">§</span> Sources &amp; Method</a>
+</nav>
+
+<main class="main">
+
+<!-- ===================== HERO / EXEC SUMMARY ===================== -->
+<section class="hero" id="exec">
+  <div class="kicker">Independent Panel Appraisal · Ex-Ante Evaluation, Re-tested Against the June 2026 Decision</div>
+  <h1>Was Parandur worth building —<br><em>and was scrapping it the right call?</em></h1>
+  <p class="dek">A World Bank–style cost-benefit appraisal of the proposed 5,746-acre Parandur Greenfield Airport, Kanchipuram district, Tamil Nadu — evaluated as a 30–50 year infrastructure investment, then checked against the TVK government's decision to shelve the project on 18–19 June 2026.</p>
+
+  <div class="hero-grid">
+    <div class="stamp verdict-reject" id="heroStamp">
+      <div class="s-top">Investment Committee</div>
+      <div class="s-mid">Reject —<br>Defer &amp; Redesign</div>
+      <div class="s-bot">— see Part 15 —</div>
+    </div>
+    <div class="ledger-strip">
+      <div class="cell"><div class="l">NPV, Base Case @10%</div><div class="v pos">₹+19,800 cr</div></div>
+      <div class="cell"><div class="l">Benefit–Cost Ratio</div><div class="v">1.40×</div></div>
+      <div class="cell"><div class="l">Economic IRR</div><div class="v">13.1%</div></div>
+      <div class="cell"><div class="l">Payback (fiscal)</div><div class="v">≈ 18 yrs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PART 1 — ECONOMIC NEED ===================== -->
+<section class="section" id="p1">
+  <p class="eyebrow"><span class="num">Part 01</span> Chief Infrastructure Economist · Transport Economist</p>
+  <h2 class="title">Economic Need Assessment</h2>
+  <p class="lede">Does Tamil Nadu actually need a second international airport, or would expanding Chennai International (MAA) close the gap at lower cost?</p>
+
+  <div class="grid-4" style="margin:20px 0;">
+    <div class="stat"><div class="label">MAA traffic, FY25-26</div><div class="value">23.0M</div><div class="delta pos">+2.7% y/y</div></div>
+    <div class="stat"><div class="label">Current rated capacity</div><div class="value">30 MPPA</div><div class="delta">→ 35 MPPA, 2026</div></div>
+    <div class="stat"><div class="label">Projected saturation</div><div class="value">~2034–35</div><div class="delta warn">at 40 MPPA peak</div></div>
+    <div class="stat"><div class="label">Parandur target (full build)</div><div class="value">100 MPPA</div><div class="delta">across 4 phases</div></div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 1.1 — MAA demand vs. capacity ceiling, 2018–2055</div>
+    <div class="chart-wrap"><canvas id="chartDemand"></canvas></div>
+    <p class="chart-cap">Solid line: actual traffic. Dashed: projected, assuming demand growth tapering from ~7%/yr (2026–2035) to ~4%/yr (2045–2055), in line with IATA/Boeing 20-year regional forecasts. Flat lines: physical capacity ceilings, as published by AAI.</p>
+  </div>
+  <div class="pill-row">
+    <span class="tag fact">FACT</span><span class="pill">23 MPPA actual traffic FY25-26; 30 MPPA current capacity; 35 MPPA post-T3; saturation publicly projected for 2035</span>
+  </div>
+  <div class="pill-row">
+    <span class="tag assumption">ASSUMPTION</span><span class="pill">Long-run demand growth tapering 7%→4%; no major demand shock (pandemic-style) modelled</span>
+  </div>
+
+  <h3 class="sub">Could expansion alone solve it?</h3>
+  <div class="grid-2">
+    <div class="prose">
+      <p>On the numbers alone, MAA's own modernisation — Terminal 2/3 integration, runway resurfacing — already triples capacity from the pre-2018 baseline of 18 MPPA to 35 MPPA. That buys Chennai roughly seven to nine years of headroom from today's traffic base, consistent with AAI's own planning documents. The constraint is not really capacity-on-paper; it is land. MAA sits on a flood-prone, landlocked footprint in Tirusulam with intersecting runways and no room for a true independent third runway — the single structural reason aviation planners reach for a greenfield site rather than a fifth expansion of the same airport.</p>
+      <p>A second airport is therefore not strictly "needed" at 23 MPPA. It becomes necessary only once traffic is reliably forecast to clear ~35 MPPA on a sustained basis — on current trends, early-to-mid 2030s. That is a real but not urgent need: the kind that justifies <em>starting land banking and approvals now</em>, not necessarily pouring concrete by 2027.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">Benchmark: where Chennai sits</h3>
+      <table>
+        <thead><tr><th>Airport</th><th class="num">Approx. traffic</th><th class="num">vs. MAA</th></tr></thead>
+        <tbody>
+          <tr><td>Delhi (DEL)</td><td class="num">~77M</td><td class="num">3.3×</td></tr>
+          <tr><td>Singapore Changi</td><td class="num">~70M</td><td class="num">3.0×</td></tr>
+          <tr><td>Mumbai (BOM)</td><td class="num">~52M</td><td class="num">2.3×</td></tr>
+          <tr><td>Bengaluru (BLR)</td><td class="num">~38M</td><td class="num">1.7×</td></tr>
+          <tr><td>Hyderabad (HYD)</td><td class="num">~25M</td><td class="num">1.1×</td></tr>
+          <tr class="hl"><td><b>Chennai (MAA)</b></td><td class="num"><b>23M</b></td><td class="num">1.0×</td></tr>
+        </tbody>
+      </table>
+      <p class="chart-cap">Recent-year approximations from AAI/operator disclosures; Chennai is mid-tier among Indian metros — growing steadily, not yet in a Mumbai-style structural crunch.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>If Parandur is NOT built:</strong> MAA's 35 MPPA ceiling holds until roughly the early-to-mid 2030s on current growth. Beyond that, without a second site, Chennai re-enters the congestion, delay-cost, and missed-connectivity dynamic that Mumbai lived through for a decade before Navi Mumbai opened — but Tamil Nadu retains full optionality on <em>where</em> the eventual second airport goes, and avoids locking up 5,746 acres a decade before it is needed.</p>
+  </div>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> The panel's reading: demand justifies <em>preserving the option</em> for a second airport on a 2032–2038 horizon; it does not, by itself, justify committing construction capital in 2024–2026.</div>
+</section>
+
+<!-- ===================== PART 2 — CBA ===================== -->
+<section class="section" id="p2">
+  <p class="eyebrow"><span class="num">Part 02</span> Cost–Benefit Analysis Specialist · Public Finance Expert</p>
+  <h2 class="title">Cost–Benefit Analysis</h2>
+  <p class="lede">All figures are discounted to present value at a 10% social discount rate (NITI Aayog/EAC-PM convention for Indian public infrastructure; sensitivity at 8%/12% in Part 13), over a 50-year horizon from financial close.</p>
+
+  <div class="grid-2">
+    <div class="chart-box" style="margin-top:0;">
+      <div class="chart-title">Fig 2.1 — Discounted costs, ₹ crore (Total: ₹49,600 cr)</div>
+      <div class="chart-wrap"><canvas id="chartCosts"></canvas></div>
+    </div>
+    <div class="chart-box" style="margin-top:0;">
+      <div class="chart-title">Fig 2.2 — Discounted benefits, ₹ crore (Total: ₹69,400 cr)</div>
+      <div class="chart-wrap"><canvas id="chartBenefits"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-4" style="margin:8px 0 20px;">
+    <div class="stat"><div class="label">NPV @ 10%</div><div class="value" style="color:var(--teal)">₹+19,800 cr</div></div>
+    <div class="stat"><div class="label">Benefit–Cost Ratio</div><div class="value">1.40×</div></div>
+    <div class="stat"><div class="label">Economic IRR</div><div class="value">13.1%</div></div>
+    <div class="stat"><div class="label">Discounted payback</div><div class="value">~31 yrs</div></div>
+  </div>
+
+  <table>
+    <caption>Detailed cost ledger (₹ crore, NPV)</caption>
+    <thead><tr><th>Cost item</th><th class="num">NPV</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Land acquisition &amp; R&amp;R</td><td class="num">3,400</td><td><span class="tag fact">FACT</span>5,746 acres; compensation ₹35L–2.57cr/acre announced</td></tr>
+      <tr><td>Core construction capex</td><td class="num">24,600</td><td><span class="tag assumption">ASSUMPTION</span>Nominal ~₹55,000 cr phased to 100 MPPA, discounted</td></tr>
+      <tr><td>Surface connectivity (metro/road/utilities)</td><td class="num">4,800</td><td><span class="tag assumption">ASSUMPTION</span>State-funded enabling infrastructure, scaled to NMIA/DXN precedent</td></tr>
+      <tr><td>Environmental mitigation &amp; compliance</td><td class="num">650</td><td><span class="tag assumption">ASSUMPTION</span></td></tr>
+      <tr><td>Financing cost premium</td><td class="num">3,100</td><td><span class="tag assumption">ASSUMPTION</span>PPP cost-of-capital spread over G-sec</td></tr>
+      <tr><td>Lifecycle O&amp;M</td><td class="num">10,200</td><td><span class="tag assumption">ASSUMPTION</span>~38% of revenue, mature-airport opex norm</td></tr>
+      <tr><td>Agricultural output loss (capitalised)</td><td class="num">1,150</td><td><span class="tag judgment">JUDGMENT</span>~3,800 acres of cultivated land, perpetuity value</td></tr>
+      <tr><td>Wetland &amp; ecosystem-service loss (capitalised)</td><td class="num">980</td><td><span class="tag judgment">JUDGMENT</span>see Part 9</td></tr>
+      <tr><td>Social transition / livelihood disruption</td><td class="num">720</td><td><span class="tag judgment">JUDGMENT</span>see Part 10</td></tr>
+      <tr class="hl-warn"><td><b>Total discounted cost</b></td><td class="num"><b>49,600</b></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <table>
+    <caption>Detailed benefit ledger (₹ crore, NPV)</caption>
+    <thead><tr><th>Benefit item</th><th class="num">NPV</th><th>Basis</th></tr></thead>
+    <tbody>
+      <tr><td>Aeronautical revenue (UDF, landing, parking)</td><td class="num">15,800</td><td><span class="tag assumption">ASSUMPTION</span>Ramp to 100 MPPA by ~year 28; UDF benchmarked to DXN's ₹490 domestic</td></tr>
+      <tr><td>Cargo revenue</td><td class="num">3,400</td><td><span class="tag assumption">ASSUMPTION</span></td></tr>
+      <tr><td>Non-aeronautical &amp; land monetisation ("Airport City")</td><td class="num">11,200</td><td><span class="tag judgment">JUDGMENT</span>Highly sensitive to execution quality — see Risk, Part 11</td></tr>
+      <tr><td>Net employment income benefit</td><td class="num">13,600</td><td><span class="tag judgment">JUDGMENT</span>see Part 4 multipliers</td></tr>
+      <tr><td>Tourism uplift</td><td class="num">5,100</td><td><span class="tag judgment">JUDGMENT</span></td></tr>
+      <tr><td>Industrial / FDI catalytic benefit (attributable share)</td><td class="num">12,800</td><td><span class="tag judgment">JUDGMENT</span>Attribution discount applied — see methodology note below</td></tr>
+      <tr><td>Decongestion / time-savings at MAA</td><td class="num">2,300</td><td><span class="tag judgment">JUDGMENT</span></td></tr>
+      <tr><td>Incremental tax revenue (net of transfers)</td><td class="num">5,200</td><td><span class="tag judgment">JUDGMENT</span></td></tr>
+      <tr class="hl"><td><b>Total discounted benefit</b></td><td class="num"><b>69,400</b></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout ink">
+    <p><strong>On attribution.</strong> The single biggest source of CBA inflation in airport appraisals worldwide is crediting a project with industrial investment and GDP growth that would have happened anyway, just routed through a different airport or mode. The "industrial/FDI catalytic benefit" line above already applies a ~40% attribution discount to gross industry estimates of Parandur-linked investment, following standard practice in ADB/World Bank transport appraisals of not crediting a single project with economy-wide growth. A panel inclined toward boosterism could plausibly double this line; a skeptical panel could halve it. At the low end of attribution, the project's NPV turns negative — flagged explicitly in Part 13.</p>
+  </div>
+
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> Base case clears the bar — BCR 1.40, NPV positive — but the margin is thin and concentrated in three line items (non-aero monetisation, employment income, catalytic FDI) that are also the three hardest to verify and the most execution-dependent. This is a "yes, but on tight assumptions" project, not a "self-evidently transformative" one.</div>
+</section>
+<!-- ===================== PART 3 — REGIONAL IMPACT ===================== -->
+<section class="section" id="p3">
+  <p class="eyebrow"><span class="num">Part 03</span> Development Economist · Industrial Policy Expert</p>
+  <h2 class="title">Regional Economic Impact</h2>
+  <p class="lede">Chennai, Kanchipuram, Sriperumbudur, Ranipet and Vellore form a single industrial corridor today — the question is how much of its future growth is genuinely <em>attributable</em> to Parandur, versus growth the corridor was already capturing through MAA and the expressway network.</p>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 3.1 — Cumulative GSDP impact attributable to Parandur, by horizon</div>
+    <div class="chart-wrap"><canvas id="chartRegional"></canvas></div>
+    <p class="chart-cap">₹ crore, cumulative, undiscounted, attributable share only (gross corridor growth net of counterfactual growth via MAA + existing expressways).</p>
+  </div>
+
+  <table>
+    <caption>Corridor read-out</caption>
+    <thead><tr><th>Geography</th><th>Existing base</th><th>Channel</th></tr></thead>
+    <tbody>
+      <tr><td>Sriperumbudur–Oragadam</td><td>Already India's densest auto/electronics cluster (Hyundai, Foxconn-linked electronics, auto-component majors)</td><td><span class="tag judgment">JUDGMENT</span> Marginal uplift, not foundational — this cluster grew for 20 years on MAA + expressway access alone</td></tr>
+      <tr><td>Kanchipuram district</td><td>Host district; silk-weaving and agriculture base around displacement zone</td><td><span class="tag fact">FACT</span> Direct land-use change; largest concentrated local impact</td></tr>
+      <tr><td>Ranipet–Vellore</td><td>Leather, auto-ancillary, emerging electronics</td><td><span class="tag judgment">JUDGMENT</span> Secondary beneficiary via logistics spillover, contingent on road/rail spurs being built</td></tr>
+      <tr><td>Chennai metro core</td><td>Services, IT, finance</td><td><span class="tag judgment">JUDGMENT</span> Mostly decongestion benefit, not new activity</td></tr>
+      <tr><td>South India (BLR–HYD–Kochi corridor)</td><td>Competing aviation/industrial nodes</td><td><span class="tag judgment">JUDGMENT</span> Net-zero-sum risk: Parandur cargo gains may partly cannibalise, not add to, regional totals</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p>The strongest, most defensible regional claim is <strong>decongestion and resilience</strong>, not <strong>creation</strong>: Sriperumbudur-Oragadam's auto and electronics exports already move through MAA's cargo terminal. Parandur's marginal contribution is insurance against future cargo bottlenecks, not the spark that ignites a cluster that does not yet exist. Treating it as the latter — as several boosterish industry estimates implicitly do — overstates the attributable GDP effect by a wide margin.</p>
+  </div>
+</section>
+
+<!-- ===================== PART 4 — EMPLOYMENT ===================== -->
+<section class="section" id="p4">
+  <p class="eyebrow"><span class="num">Part 04</span> Cost-Benefit Analysis Specialist · Development Economist</p>
+  <h2 class="title">Employment Analysis</h2>
+  <p class="lede">Using ATAG/ACI airport-employment multipliers (≈950–1,200 direct jobs per million passengers handled, with indirect and induced effects multiplying the total 2.5–3.5×), employment builds in three distinct phases.</p>
+
+  <div class="grid-2">
+    <div class="chart-box" style="margin-top:0;">
+      <div class="chart-title">Fig 4.1 — Jobs by category and horizon</div>
+      <div class="chart-wrap"><canvas id="chartJobs"></canvas></div>
+      <p class="chart-cap"><span class="tag assumption">ASSUMPTION</span> Construction jobs are temporary and double-count across phases; only direct+indirect+induced are genuinely additive long-run employment.</p>
+    </div>
+    <div class="chart-box" style="margin-top:0;">
+      <div class="chart-title">Fig 4.2 — Workforce skill composition at maturity</div>
+      <div class="chart-wrap"><canvas id="chartSkill"></canvas></div>
+      <p class="chart-cap"><span class="tag judgment">JUDGMENT</span> Composition modelled on comparable Indian greenfield-airport workforces.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="stat"><div class="label">Peak construction (yr 4-6)</div><div class="value">~42,000</div><div class="delta">temporary</div></div>
+    <div class="stat"><div class="label">Direct ops, full build</div><div class="value">~95,000</div><div class="delta pos">permanent</div></div>
+    <div class="stat"><div class="label">Indirect + induced, full build</div><div class="value">~228,000</div><div class="delta pos">permanent</div></div>
+  </div>
+  <p class="prose" style="margin-top:14px;">The high-skill share (engineering, ATC, airline management, MRO) is durable and well-paid but small in headcount. The bulk of new jobs — retail, F&amp;B, ground handling, logistics, hospitality — are mid- and low-skill, valuable for a displaced agricultural workforce in principle, but only if resettled families are actually trained and hired into them; global evidence on this (see Part 10) is mixed at best.</p>
+</section>
+
+<!-- ===================== PART 5 — AVIATION ECONOMICS ===================== -->
+<section class="section" id="p5">
+  <p class="eyebrow"><span class="num">Part 05</span> Aviation Industry Strategist</p>
+  <h2 class="title">Aviation Economics</h2>
+  <p class="lede">Can Chennai realistically become South India's largest aviation hub? Only as a <em>combined system</em> — MAA plus Parandur — not as a standalone greenfield site.</p>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 5.1 — Projected ultimate capacity by Indian metro system, MPPA</div>
+    <div class="chart-wrap"><canvas id="chartHub"></canvas></div>
+    <p class="chart-cap">"Chennai system" = MAA (35) + Parandur (100) at full build-out. "Mumbai system" = BOM (~50, capacity-constrained) + NMIA (90). Bengaluru and Hyderabad figures reflect each city's own stated long-run masterplan capacity.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="prose">
+      <p><strong>Hub-and-spoke potential:</strong> Chennai's geography — closest major Indian gateway to Sri Lanka, the Maldives, and Southeast Asia via the Bay of Bengal — gives it a genuine transit-hub case, similar to the logic behind Colombo and Singapore's positioning. But hub status is won by airlines choosing to build connecting banks of flights through a city, not by runway capacity alone. IndiGo and Air India have not signalled Chennai as a hub priority on the scale of their Delhi/Bengaluru/Mumbai operations.</p>
+      <p><strong>Cargo gateway:</strong> This is Parandur's strongest aviation-economics case. Tamil Nadu's electronics and auto-component exports are air-cargo-intensive and currently capacity-constrained at MAA. A dedicated cargo-optimised second airport, even at moderate scale, would do more for export competitiveness per rupee than chasing passenger-hub status.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">Competitive position, 2035 outlook</h3>
+      <table>
+        <thead><tr><th>City</th><th>Most likely role</th></tr></thead>
+        <tbody>
+          <tr><td>Mumbai</td><td>India's primary financial-capital hub, dual-airport</td></tr>
+          <tr><td>Delhi</td><td>India's largest hub, NCR dual-airport</td></tr>
+          <tr><td>Bengaluru</td><td>Tech/GCC hub, single large airport</td></tr>
+          <tr><td>Chennai (combined)</td><td>South India cargo gateway + secondary passenger hub</td></tr>
+          <tr><td>Hyderabad/Kochi</td><td>Regional, Gulf-remittance-route specialists</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> "South India's largest hub" is achievable only if MAA and Parandur are run as one coordinated system (as the Centre's own conditional approval implicitly required). Run as competitors, both lose.</div>
+</section>
+
+<!-- ===================== PART 6 — URBAN ECONOMICS ===================== -->
+<section class="section" id="p6">
+  <p class="eyebrow"><span class="num">Part 06</span> Urban Economist · Land Economics Expert</p>
+  <h2 class="title">Urban Economics</h2>
+  <p class="lede">Greenfield airport announcements reliably trigger land speculation long before a single runway is poured — and Parandur is a textbook case, now complicated by a sudden cancellation.</p>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 6.1 — Indicative land-price index around Parandur (2022 announcement = 100)</div>
+    <div class="chart-wrap"><canvas id="chartLand"></canvas></div>
+    <p class="chart-cap"><span class="tag judgment">JUDGMENT</span> Indicative only — no transaction-level dataset was available to the panel. Pattern (sharp speculative run-up, then correction on cancellation) is modelled on comparable greenfield-airport land cycles (Jewar/Noida, Navi Mumbai) and on real-estate trade press coverage of the Parandur corridor.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="prose">
+      <p>This matters economically in a way standard CBAs under-weight: speculative price run-ups <em>before</em> construction transfer wealth from early local sellers (often the same farmers later fighting compensation battles, who may have already sold adjoining plots cheaply years earlier) to outside speculators — and a cancellation then strands the speculators who bought at the peak, with no construction ever materialising to justify the price. Both the run-up and the bust are real welfare effects of the announcement-then-cancellation cycle, independent of whether the airport itself was ever a good idea.</p>
+      <p>Had the project proceeded, the standard urban-economics playbook (Sriperumbudur/Oragadam already shows this) is real: industrial corridor densification, satellite township growth, and a westward shift in Chennai's urban growth axis over 15–20 years.</p>
+    </div>
+    <div class="callout teal">
+      <p><strong>Counterfactual now in effect:</strong> With the project shelved, the corridor likely reverts toward trend growth — meaning land near Parandur gives up most of the 2022–2025 speculative premium, while Sriperumbudur–Oragadam (which had its own industrial logic regardless of the airport) keeps growing on its existing trajectory.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PART 7 — INDUSTRIAL POLICY ===================== -->
+<section class="section" id="p7">
+  <p class="eyebrow"><span class="num">Part 07</span> Industrial Policy Expert</p>
+  <h2 class="title">Industrial Policy Analysis</h2>
+  <p class="lede">Tamil Nadu's industrial strategy — electronics, EVs, defence-aerospace, and a nascent semiconductor push (₹500 cr Semiconductor Mission 2030) — is air-connectivity-sensitive, but the corridor's industrial base predates and does not depend on Parandur specifically.</p>
+
+  <div class="grid-4" style="margin:18px 0;">
+    <div class="stat"><div class="label">Electronics/auto exports</div><div class="value">High</div><div class="delta warn">air-cargo dependent</div></div>
+    <div class="stat"><div class="label">Defence/aerospace MRO</div><div class="value">Moderate</div><div class="delta">greenfield could host dedicated MRO</div></div>
+    <div class="stat"><div class="label">Semiconductor/GCCs</div><div class="value">Emerging</div><div class="delta">connectivity is one factor among many</div></div>
+    <div class="stat"><div class="label">Logistics/warehousing</div><div class="value">High</div><div class="delta pos">strongest fit</div></div>
+  </div>
+
+  <div class="callout ink">
+    <p>The strategically important point for industrial policy is <strong>redundancy</strong>, not raw capacity: a single-airport, single-runway-pair Chennai is a single point of failure for an export corridor that increasingly anchors India's electronics and EV ambitions (Apple-linked supply chain, Hyundai, emerging semiconductor packaging). A second, geographically separated gateway is the kind of resilience investment industrial-policy literature treats as a public good in its own right — independent of whether it pencils out on a narrow passenger-revenue CBA. This argument supports <em>retaining the corridor option</em> more than it supports building immediately.</p>
+  </div>
+</section>
+<!-- ===================== PART 8 — PUBLIC FINANCE ===================== -->
+<section class="section" id="p8">
+  <p class="eyebrow"><span class="num">Part 08</span> Public Finance Expert</p>
+  <h2 class="title">Public Finance</h2>
+  <p class="lede">Tamil Nadu's own fiscal position is the binding constraint the brief's CBA framework cannot ignore — and it is tighter than the headline numbers suggest.</p>
+
+  <div class="grid-4" style="margin:18px 0;">
+    <div class="stat"><div class="label">TN GSDP, FY25-26</div><div class="value">₹35.7 L cr</div></div>
+    <div class="stat"><div class="label">Fiscal deficit, FY25-26 BE</div><div class="value">3.0%</div><div class="delta">of GSDP, FRBM ceiling</div></div>
+    <div class="stat"><div class="label">Debt-to-GSDP, FY25-26</div><div class="value">26.1%</div><div class="delta warn">28.3% per TVK govt white paper</div></div>
+    <div class="stat"><div class="label">Interest / revenue receipts</div><div class="value">~21%</div><div class="delta warn">rising</div></div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 8.1 — Cumulative net position of the state exchequer, base case (₹ crore, undiscounted)</div>
+    <div class="chart-wrap"><canvas id="chartFiscal"></canvas></div>
+    <p class="chart-cap"><span class="tag assumption">ASSUMPTION</span> Assumes a PPP structure (state funds land + connectivity + equity stake; private concessionaire funds terminal capex — the Navi Mumbai/Jewar template) rather than 100% state-funded construction.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>The fiscal context that matters most:</strong> the new TVK government's own white paper on state finances (2026) explicitly flags that Tamil Nadu's direct debt has nearly doubled since 2021, and that <em>off-budget guarantees and SPV liabilities — nearly tripled to ₹1.79 lakh crore — are the least visible part of the problem</em>, sitting outside the headline fiscal-deficit number until something goes wrong. A Parandur-dedicated SPV raising debt against a state guarantee, in the PPP structure used at Jewar and Navi Mumbai, would sit in exactly that category. Whatever the merits of the airport itself, it would have added to a liability bucket the state's own current government has independently identified as a structural risk — a genuine, non-rhetorical fiscal argument for caution that exists alongside the political and agrarian ones.</p>
+  </div>
+
+  <p class="prose">Within the binding 3% FRBM ceiling, financing even the state's PPP-model share (land + enabling infrastructure, ≈ ₹8,000–12,000 cr) without breaching the deficit cap means displacing other capital spending in the same budget year — a real opportunity cost the brief's CBA framework treats as "opportunity cost of public money" (Part 2). The panel models this implicitly via the 10% discount rate, which is set above TN's average real borrowing cost specifically to capture that displaced-capital effect.</p>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> Fiscally survivable, not fiscally comfortable. The project clears the state's FRBM constraints on paper but adds to exactly the kind of contingent, off-budget liability the state's own 2026 white paper treats as the more dangerous half of its debt problem.</div>
+</section>
+
+<!-- ===================== PART 9 — ENVIRONMENTAL ECONOMICS ===================== -->
+<section class="section" id="p9">
+  <p class="eyebrow"><span class="num">Part 09</span> Environmental Economist</p>
+  <h2 class="title">Environmental Economics</h2>
+  <p class="lede">Roughly 1,917 of the 5,746 acres (≈33%, including an estimated 27% water-body/tank-system share) are commons or poramboke land providing flood-buffering, groundwater recharge, and grazing value that has no market price but is not free.</p>
+
+  <div class="grid-2">
+    <div class="chart-box" style="margin-top:0;">
+      <div class="chart-title">Fig 9.1 — Monetised externality categories, NPV ₹ crore</div>
+      <div class="chart-wrap"><canvas id="chartEnviro"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">Wetland/commons valuation — showing the work</h3>
+      <table style="font-size:12.5px;">
+        <tbody>
+          <tr><td>Commons/poramboke affected</td><td class="num">776 ha</td></tr>
+          <tr><td>Literature value, conservative</td><td class="num">$1,500/ha/yr</td></tr>
+          <tr><td>Literature value, fuller bundle</td><td class="num">$5,000/ha/yr</td></tr>
+          <tr><td>Annual service value (conservative)</td><td class="num">≈₹97 cr</td></tr>
+          <tr><td>Capitalised @10% (conservative → base case)</td><td class="num"><b>≈₹980 cr</b></td></tr>
+          <tr><td>Capitalised @10% (fuller bundle, upper bound)</td><td class="num">≈₹3,220 cr</td></tr>
+        </tbody>
+      </table>
+      <p class="chart-cap">Per-hectare values from TEEB/Costanza-type wetland ecosystem-service synthesis literature for inland freshwater/tank systems; no site-specific ecological survey was available to the panel.</p>
+    </div>
+  </div>
+
+  <div class="callout ink">
+    <p><strong>What's excluded from the headline Part 2 ledger, and why it matters:</strong> embodied construction carbon (concrete, steel, earthworks for ~₹55,000 cr of capex) is conservatively estimated in the 2.5–3.2 million tonnes CO₂e range. At a moderate social cost of carbon (~₹3,500–4,200/tonne), that is a further ₹900–1,350 cr in unpriced externality the panel has <em>not</em> added to the cost ledger, to keep the headline NPV conservative rather than padded with a soft number. Including it would cut the base-case NPV roughly in half.</p>
+  </div>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> Environmental costs are real but not, on their own, prohibitive at the panel's central estimates — they become decisive only when stacked with the carbon exclusion above and the low end of the catalytic-benefit attribution debate in Part 2.</div>
+</section>
+
+<!-- ===================== PART 10 — SOCIAL COST ===================== -->
+<section class="section" id="p10">
+  <p class="eyebrow"><span class="num">Part 10</span> Development Economist · Land Economics Expert</p>
+  <h2 class="title">Social Cost Analysis</h2>
+  <p class="lede">Thirteen villages in Kanchipuram district, anchored by Ekanapuram, carried the concentrated cost of a project whose benefits were always going to diffuse across the whole state.</p>
+
+  <div class="grid-2">
+    <div class="prose">
+      <p>Public estimates of people affected vary wildly by source and methodology — from just over 1,000 directly displaced households to figures above 13,000 people once every category of land-dependent livelihood is counted. The most carefully triangulated ground-level figures (RTI-sourced, village-by-village) sit toward the lower-middle of that range; the highest figures typically include everyone with <em>any</em> economic dependency on the affected land, not only titled owners. Both framings are "true" by their own definition — which is itself a useful caution against quoting either extreme as if it were the only number.</p>
+      <p>Protests ran for more than 900 days from Ekanapuram, the epicentre of resistance; 94 farmers were detained in February 2024. Compensation rates of ₹35 lakh–₹2.57 crore per acre were announced in June 2025, and the first 17.52 acres were registered that July — a transaction that itself drew controversy over whether sellers were genuinely local landholders.</p>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">Who gains, who loses</h3>
+      <table style="font-size:12.8px;">
+        <thead><tr><th>Gains</th><th>Loses</th></tr></thead>
+        <tbody>
+          <tr><td>Titled landowners near commercial nodes</td><td>Tenant farmers, landless agricultural labour</td></tr>
+          <tr><td>Construction contractors, future concessionaire</td><td>Poramboke/commons-dependent grazers &amp; fisherfolk</td></tr>
+          <tr><td>Export-oriented manufacturers (cargo access)</td><td>Early sellers who exited below later compensation rates</td></tr>
+          <tr><td>State exchequer, long run</td><td>Late-stage land speculators, post-cancellation</td></tr>
+          <tr><td>Out-of-region investors who exited at the price peak</td><td>Resettled families, if livelihood transition fails</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout">
+    <p><strong>The structural equity problem:</strong> compensation formulas reward documented title. Commons-dependent livelihoods — grazing, fishing in tank systems, informal cultivation on poramboke — are exactly the income sources least likely to be captured by a per-acre cash payment, and exactly the income sources most likely to belong to the poorest households in the affected villages.</p>
+  </div>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> Even an economically justified airport would have required a materially better-designed resettlement package — livelihood-linked, not just land-linked — to pass a basic equity test. On the public record, Parandur's compensation framework did not clear that bar before the project was shelved.</div>
+</section>
+
+<!-- ===================== PART 11 — RISK ANALYSIS ===================== -->
+<section class="section" id="p11">
+  <p class="eyebrow"><span class="num">Part 11</span> Chief Infrastructure Economist · Cost-Benefit Analysis Specialist</p>
+  <h2 class="title">Risk Analysis</h2>
+  <p class="lede">One risk in this matrix did not stay theoretical — it is the reason this report exists in its current, retrospective form.</p>
+
+  <table>
+    <thead><tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr class="hl-warn">
+        <td>Political reversal / change of government</td>
+        <td><span class="pill" style="background:var(--clay-soft);color:var(--clay)">Realized</span></td>
+        <td><span class="pill" style="background:var(--clay-soft);color:var(--clay)">Severe</span></td>
+        <td>Cross-party consensus, binding Centre-State legal instruments before land acquisition begins</td>
+      </tr>
+      <tr><td>Cost overruns</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">High</span></td><td><span class="pill" style="background:var(--clay-soft);color:var(--clay)">High</span></td><td>Fixed-price EPC, contingency reserve ≥15%</td></tr>
+      <tr><td>Construction delay</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">High</span></td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Moderate</span></td><td>Phased land handover, parallel-path statutory approvals</td></tr>
+      <tr><td>Litigation (PIL / NGT / land-acquisition challenges)</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Med-High</span></td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Moderate</span></td><td>Transparent EIA, livelihood-linked resettlement, faster grievance redress</td></tr>
+      <tr><td>Demand shortfall vs. forecast</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Medium</span></td><td><span class="pill" style="background:var(--clay-soft);color:var(--clay)">High</span></td><td>Phase capacity to realised traffic, not target traffic</td></tr>
+      <tr><td>Flooding / climate (tank-system site)</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Medium</span></td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Mod-High</span></td><td>Drainage-led master-plan, retain water-body buffers (MAA's own 2015 flood shutdown is the cautionary precedent)</td></tr>
+      <tr><td>AAI revenue-protection dispute with MAA</td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Medium</span></td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Moderate</span></td><td>Joint-system operating agreement, already partly mandated by Centre's 2025 conditional approval</td></tr>
+      <tr><td>Cannibalisation by competing South Indian airports</td><td><span class="pill" style="background:var(--teal-soft);color:var(--teal)">Low-Med</span></td><td><span class="pill" style="background:var(--sienna-soft);color:var(--sienna)">Moderate</span></td><td>Differentiated cargo/MRO positioning vs. BLR/HYD/Kochi</td></tr>
+      <tr><td>Technological disruption (remote work, rail substitution)</td><td><span class="pill" style="background:var(--teal-soft);color:var(--teal)">Low</span></td><td><span class="pill" style="background:var(--teal-soft);color:var(--teal)">Low-Mod</span></td><td>Diversified revenue (cargo, non-aero) reduces pure-passenger exposure</td></tr>
+    </tbody>
+  </table>
+  <div class="tag-key"><span class="tag fact">FACT</span> The single largest risk in any standard pre-2024 risk register for this project — political/electoral reversal — has already materialised. That is itself informative: panels that rated this risk "low" because Tamil Nadu's political map looked stable in 2023 were wrong, and the lesson generalises to every other Indian state currently land-banking for projects on multi-decade timelines.</div>
+</section>
+
+<!-- ===================== PART 12 — GLOBAL BENCHMARKING ===================== -->
+<section class="section" id="p12">
+  <p class="eyebrow"><span class="num">Part 12</span> Aviation Industry Strategist · Cost-Benefit Analysis Specialist</p>
+  <h2 class="title">Global Benchmarking</h2>
+  <p class="lede">Set against seven comparator greenfield/major-expansion airports, Parandur is mid-sized in ambition and — on the figure most commonly cited in Indian press — suspiciously cheap.</p>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 12.1 — Cost per MPPA of ultimate capacity, ₹ crore (comparable full-build projects only)</div>
+    <div class="chart-wrap"><canvas id="chartBenchmark"></canvas></div>
+    <p class="chart-cap">Istanbul and Jewar/Noida cost figures are each airport's own publicly disclosed total project cost across all phases. The two Parandur bars show the headline figure most commonly cited in Indian coverage (likely partial-phase scope) against the panel's own full 100-MPPA re-estimate used in Part 2 — see note below.</p>
+  </div>
+
+  <div class="callout">
+    <p><strong>A methodological catch worth flagging explicitly:</strong> Parandur's commonly cited ₹27,400–34,000 cr project cost, read against Jewar/Noida's officially phased cost table (₹29,560 cr for an ultimate capacity of only 70 MPPA — 30% less than Parandur's stated 100 MPPA target), implies Parandur would be built at roughly half Jewar's cost per unit of capacity. That is possible but improbable given near-identical Indian construction-cost environments. The more likely explanation is that the commonly cited figure covers only the initial phase(s), with the cost of reaching 100 MPPA several multiples higher and not yet publicly disclosed — exactly the kind of scope-mismatch that makes headline "₹X crore airport" comparisons across Indian media unreliable without checking what capacity each figure is actually quoted against.</p>
+  </div>
+
+  <table>
+    <caption>Seven-airport comparison</caption>
+    <thead><tr><th>Airport</th><th class="num">Land</th><th class="num">Ultimate capacity</th><th>Headline lesson</th></tr></thead>
+    <tbody>
+      <tr class="hl"><td><b>Parandur</b></td><td class="num">5,746 ac</td><td class="num">100 MPPA</td><td>Shelved before construction — see Part 15</td></tr>
+      <tr><td>Navi Mumbai (NMIA)</td><td class="num">2,866 ac</td><td class="num">90 MPPA</td><td>Most capital-efficient comparator; PPP with state minority stake worked</td></tr>
+      <tr><td>Jewar / Noida (DXN)</td><td class="num">~11,750 ac</td><td class="num">70 MPPA</td><td>Land-banked far ahead of need (Phase 1 opened at only 12 MPPA, 2026); two-decade political survival across three UP CMs</td></tr>
+      <tr><td>Istanbul (IST)</td><td class="num">~19,000 ac</td><td class="num">200 MPPA</td><td>Cautionary tale on cost discipline and ecological cost (forest clearance); also the strongest pure transit-hub success</td></tr>
+      <tr><td>Singapore Changi</td><td class="num">5,900 ac</td><td class="num">140 MPPA (post-T5)</td><td>Never over-builds ahead of firm demand; expansion funded partly by users, not just the state</td></tr>
+      <tr><td>Hong Kong (HKIA)</td><td class="num">3,000+ ac</td><td class="num">120 MPPA (by 2035)</td><td>Third-runway reclamation shows expansion-in-place can rival greenfield, where land allows</td></tr>
+      <tr><td>Dubai (Al Maktoum/DWC)</td><td class="num">36,000 ac</td><td class="num">up to 260 MPPA</td><td>The outlier "build an aviation city" model (~$82bn) — only replicable with sovereign-wealth-scale capital</td></tr>
+    </tbody>
+  </table>
+  <div class="tag-key"><span class="tag judgment">JUDGMENT</span> The closest true analogue to Parandur is Jewar, not Navi Mumbai: both are inland, state-government-driven, land-banked years ahead of firm demand, and built to placate political optics about a "world-class second airport" as much as to solve an immediate capacity crunch. Jewar's lesson is that this model <em>can</em> survive multiple changes of government if the legal and financial structuring is insulated early; Parandur's lesson is what happens when it is not.</div>
+</section>
+<!-- ===================== PART 13 — SCENARIO ANALYSIS ===================== -->
+<section class="section" id="p13">
+  <p class="eyebrow"><span class="num">Part 13</span> Cost-Benefit Analysis Specialist · Chief Infrastructure Economist</p>
+  <h2 class="title">Scenario Analysis</h2>
+  <p class="lede">The base case clears the bar. The pessimistic case — which assumes nothing more dramatic than a typical Indian-megaproject cost overrun plus a modest demand shortfall — does not.</p>
+
+  <div class="chart-box">
+    <div class="chart-title">Fig 13.1 — NPV by scenario, ₹ crore</div>
+    <div class="chart-wrap"><canvas id="chartScenario"></canvas></div>
+  </div>
+
+  <div class="scenario-tabs">
+    <button class="active" data-scn="opt">Optimistic</button>
+    <button data-scn="base">Base Case</button>
+    <button data-scn="pess">Pessimistic</button>
+  </div>
+
+  <div class="panel scn-panel" id="scn-opt">
+    <h3 class="sub" style="margin-top:0;">Optimistic — NPV ₹+38,640 cr · BCR 1.87× · IRR ~17.5%</h3>
+    <p>Costs run 10% under base case (clean land handover, no major litigation delay); benefits run 20% above base case (faster traffic ramp, full catalytic-FDI estimate taken at face value, strong non-aero monetisation). This is the scenario implicit in most industry-body and developer projections.</p>
+  </div>
+  <div class="panel scn-panel" id="scn-base" style="display:none;">
+    <h3 class="sub" style="margin-top:0;">Base Case — NPV ₹+19,800 cr · BCR 1.40× · IRR 13.1%</h3>
+    <p>The panel's central estimate (Part 2): conservative attribution on catalytic benefits, typical Indian infrastructure construction-cost norms, 10% discount rate, full lifecycle horizon.</p>
+  </div>
+  <div class="panel scn-panel" id="scn-pess" style="display:none;">
+    <h3 class="sub" style="margin-top:0;">Pessimistic — NPV –₹21,850 cr · BCR 0.67× · IRR ~5.2%</h3>
+    <p>Costs run 35% over base case (in line with the historical average overrun on Indian megaprojects of this scale) and benefits run 35% under base case (slower traffic ramp, litigation-driven delay, weak non-aero execution — all of which were already in evidence on the ground before the project was shelved). Under this entirely plausible scenario the project destroys value.</p>
+  </div>
+  <div class="tag-key" style="margin-top:14px;"><span class="tag judgment">JUDGMENT</span> The swing between scenarios (₹+38,640 cr to –₹21,850 cr) is wider than the base-case NPV itself — a textbook sign of a project whose viability rests on execution quality and political durability, not on the underlying economics being overwhelmingly favourable or unfavourable.</div>
+</section>
+
+<!-- ===================== PART 14 — DEVIL'S ADVOCATE ===================== -->
+<section class="section" id="p14">
+  <p class="eyebrow"><span class="num">Part 14</span> Full Panel</p>
+  <h2 class="title">Devil's Advocate Review</h2>
+  <p class="lede">Both of the following are the strongest honest versions of their case — not strawmen.</p>
+
+  <div class="duel">
+    <div class="side for">
+      <h4>Strongest case FOR</h4>
+      <ul>
+        <li>Tamil Nadu's most industrialised corridor is bottlenecked by a single, landlocked, flood-prone airport already projected to hit its physical ceiling within a decade.</li>
+        <li>Land acquired today is dramatically cheaper than land acquired after a decade of further urbanisation along the corridor.</li>
+        <li>Every twin-airport precedent examined (Mumbai, Delhi, Istanbul) shows "premature" capacity becomes essential within 10–15 years — nobody who built early has regretted it.</li>
+        <li>TN's electronics, EV, and emerging semiconductor-packaging ambitions are air-cargo-dependent and already capacity-constrained at MAA.</li>
+        <li>Scrapping now sacrifices years of land-acquisition progress and a hard-won Centre-level conditional approval; restarting site selection elsewhere could cost a decade, not a budget cycle.</li>
+        <li>A coordinated MAA+Parandur system was a realistic path to making Chennai South India's primary cargo gateway.</li>
+      </ul>
+    </div>
+    <div class="side against">
+      <h4>Strongest case AGAINST</h4>
+      <ul>
+        <li>The CBA's positive NPV is concentrated in its three least verifiable, most execution-risky line items; at the conservative end of reasonable assumptions, the project is value-destructive.</li>
+        <li>MAA's own modernisation already buys time to the early-to-mid 2030s — there was no structural urgency to commit irreversible capital now.</li>
+        <li>Displacement fell on a commons-dependent rural population least able to benefit from a cash-per-acre compensation formula — concentrated, often-irreversible cost for diffuse, distant benefit.</li>
+        <li>Tamil Nadu's own current government has flagged off-budget, contingent-liability exposure as a structural fiscal risk; a Parandur SPV guarantee sits squarely in that bucket.</li>
+        <li>900+ days of sustained protest and a contested first land registration are themselves evidence the social license to operate was never secured.</li>
+        <li>The headline project-cost figure most widely cited is very likely scope-mismatched against the stated 100 MPPA target — the true full-build cost, and therefore the true BCR, may be materially worse than publicly understood.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PART 15 — FINAL VERDICT ===================== -->
+<section class="section" id="p15">
+  <p class="eyebrow"><span class="num">Part 15</span> Investment Committee</p>
+  <h2 class="title">Final Verdict</h2>
+
+  <div class="qa">
+    <div class="q">1. Is the project economically justified?</div>
+    <span class="a-tag" style="background:var(--sienna-soft);color:var(--sienna)">Marginal yes, base case only</span>
+    <p>NPV is positive (₹+19,800 cr) and BCR clears 1.0 (1.40×) in the panel's central scenario — but the margin sits entirely inside the band of reasonable assumption uncertainty. It is not a robust "yes."</p>
+  </div>
+  <div class="qa">
+    <div class="q">2. Does the economic benefit exceed the social and environmental cost?</div>
+    <span class="a-tag" style="background:var(--clay-soft);color:var(--clay)">No, on conservative assumptions</span>
+    <p>Once embodied carbon is priced in and catalytic-FDI attribution is taken at the conservative end of the literature rather than industry estimates, the balance flips negative.</p>
+  </div>
+  <div class="qa">
+    <div class="q">3. Is this the optimal location?</div>
+    <span class="a-tag" style="background:var(--clay-soft);color:var(--clay)">Not demonstrably</span>
+    <p>No public evidence the 2022 site-selection process weighted commons/displacement-intensity as heavily as engineering convenience. A site with a lower share of poramboke/water-body land and fewer livelihood-dependent households likely existed among the rejected alternatives.</p>
+  </div>
+  <div class="qa">
+    <div class="q">4. Are there better alternatives?</div>
+    <span class="a-tag" style="background:var(--sienna-soft);color:var(--sienna)">Yes — phase, don't abandon</span>
+    <p>Complete MAA's capacity runway to 35 MPPA, bank land for a 2032+ second site with a cleaner displacement profile, and revisit Parandur or an alternative once demand data — not political timelines — forces the decision.</p>
+  </div>
+  <div class="qa">
+    <div class="q">5. Should the project proceed unchanged, be redesigned, or be abandoned?</div>
+    <span class="a-tag" style="background:var(--clay-soft);color:var(--clay)">Reject as designed — defer, don't permanently kill</span>
+    <p>Not "proceed unchanged" — the social license was never secured and the headline costing is likely understated. Not "abandon forever" either — the underlying demand logic for a second Chennai airport by the mid-2030s is sound. The defensible middle path is exactly the option Tamil Nadu's own decision-makers converged on: stop current construction-track commitments, keep the corridor option open, redesign before any revival.</p>
+  </div>
+  <div class="qa">
+    <div class="q">6. What policy changes would maximise public welfare?</div>
+    <span class="a-tag" style="background:var(--teal-soft);color:var(--teal)">Five concrete changes</span>
+    <ul style="margin:8px 0 0;padding-left:20px;font-size:14px;">
+      <li>Decouple land-banking from construction-commitment, so a change of government does not strand sunk costs.</li>
+      <li>Redesign compensation to be livelihood-linked, not only title-linked, so commons-dependent households are not structurally excluded.</li>
+      <li>Bind major multi-decade infrastructure decisions with cross-party legal instruments (joint legislative resolutions, Centre-State treaties), not single-executive orders.</li>
+      <li>Commission an independent, public hydrological and ecological survey before any revival — the protest movement's repeated, denied request for exactly this was itself a governance failure.</li>
+      <li>Recompute the CBA with full carbon-cost inclusion and conservative (not industry-sourced) attribution assumptions before authorising any future capex.</li>
+    </ul>
+  </div>
+
+  <div class="hero-grid" style="margin-top:36px;align-items:flex-start;">
+    <div class="stamp verdict-reject">
+      <div class="s-top">Investment Committee</div>
+      <div class="s-mid">Reject —<br>Defer &amp; Redesign</div>
+      <div class="s-bot">5-vote majority</div>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">Where the panel's economics and the actual political decision agree — and where they don't</h3>
+      <p style="font-size:14px;margin-bottom:10px;">The TVK government shelved Parandur on agrarian, political, and land-rights grounds. This panel, working independently from a pre-decision economic-appraisal framework, arrives at a similar operational conclusion — <em>defer rather than proceed</em> — but for a different combination of reasons: thin and assumption-sensitive CBA margins, a likely-understated headline cost figure, demand that isn't structurally urgent until the early-to-mid 2030s, and a state fiscal position that its own government has flagged as more exposed to contingent liabilities than headline numbers suggest. The political and economic logics point the same direction here, even though they were not the same logic.</p>
+      <p style="font-size:13px;color:#6b7180;margin-bottom:0;"><strong>Dissenting note (minority view):</strong> the Aviation Industry Strategist and Industrial Policy Expert on this panel would register "Approve with Modifications" rather than "Reject" — their view is that the strategic-redundancy and cargo-gateway case for South India's export corridor outweighs the CBA's thin margin, and that deferral risks losing three years of acquired land-acquisition momentum permanently rather than temporarily.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOURCES & METHODOLOGY ===================== -->
+<section class="section" id="sources">
+  <p class="eyebrow"><span class="num">§</span> Methodology</p>
+  <h2 class="title">Sources &amp; Method</h2>
+
+  <div class="grid-3">
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">What's a FACT</h3>
+      <p style="font-size:13.5px;">Verified against government sources, court filings, or multiple independent news reports as of the appraisal date (25 Jun 2026): land area, cost ranges as publicly cited, compensation rates, approval/timeline dates, traffic figures.</p>
+      <span class="tag fact">FACT</span>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">What's an ASSUMPTION</h3>
+      <p style="font-size:13.5px;">Explicit, stated modelling inputs needed to run a CBA where no official DPR figure is public: discount rate, traffic ramp curves, opex ratios, financing spreads, phasing schedules.</p>
+      <span class="tag assumption">ASSUMPTION</span>
+    </div>
+    <div class="panel">
+      <h3 class="sub" style="margin-top:0;">What's a JUDGMENT</h3>
+      <p style="font-size:13.5px;">Panel interpretation where reasonable economists could disagree: attribution shares, equity weighting, optimal-location counterfactuals, the final recommendation itself.</p>
+      <span class="tag judgment">JUDGMENT</span>
+    </div>
+  </div>
+
+  <h3 class="sub">Source base</h3>
+  <p class="prose" style="font-size:13.5px;">Government/official (Ministry of Civil Aviation, Chennai High Court filings); English news (ETV Bharat, The Federal/PTI, DT Next, The Print, The News Minute, Deccan Chronicle); aviation trade press (Aviation A2Z, Aviation Jeta); real-estate trade press (99acres, Verified.RealEstate); Tamil-language media (Daily Thanthi, Tamil Oneindia, Athirvu, NewsBytes Tamil, Goodreturns Tamil); civil-society ground research (Land Conflict Watch); comparator-airport data (CIDCO/NMIA, YEIDA/DXN, Istanbul Airport, Changi Airport Group, AAI); Tamil Nadu state budget documents and the 2026 state-finances white paper.</p>
+
+  <div class="callout ink">
+    <p style="font-size:13px;"><strong>Disclaimer.</strong> This is an independent illustrative appraisal built by an AI panel simulation for analytical and educational purposes. It is not an official World Bank, ADB, NITI Aayog, or Government of Tamil Nadu document, and none of its quantitative estimates (NPV, BCR, IRR, employment counts, valuation figures) should be treated as official project data. Where public official figures exist, they are marked FACT; all modelled financial outputs are ASSUMPTION or JUDGMENT and are presented as a transparent, methodologically disclosed analytical exercise, not as ground truth.</p>
+  </div>
+</section>
+
+<footer class="report-footer">
+  <div class="cols">
+    <div>
+      <h5>Report</h5>
+      <p>Independent Economic Appraisal — Parandur Greenfield Airport, Kanchipuram, Tamil Nadu. Prepared as a multi-disciplinary panel simulation. June 2026.</p>
+    </div>
+    <div>
+      <h5>Scope</h5>
+      <p>30–50 year lifecycle evaluation across 15 analytical dimensions, re-tested against the TVK government's 18–19 June 2026 decision to shelve the project.</p>
+    </div>
+    <div>
+      <h5>Status as of writing</h5>
+      <p>Project shelved; alternative-site search announced; fate of ~1,700 acres already compensated remains unresolved.</p>
+    </div>
+  </div>
+</footer>
+
+</main>
+</div><script>
+// ---------- Mobile menu ----------
+const menuBtn = document.getElementById('menuBtn');
+const sidenav = document.getElementById('sidenav');
+menuBtn.addEventListener('click', () => sidenav.classList.toggle('open'));
+document.querySelectorAll('.sidenav a').forEach(a => a.addEventListener('click', () => sidenav.classList.remove('open')));
+
+// ---------- Scroll-spy ----------
+const navLinks = Array.from(document.querySelectorAll('.sidenav a'));
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = '#' + entry.target.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+    }
+  });
+}, { rootMargin: '-15% 0px -70% 0px' });
+sections.forEach(s => spy.observe(s));
+
+// ---------- Scenario tabs ----------
+document.querySelectorAll('.scenario-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.scenario-tabs button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.scn-panel').forEach(p => p.style.display = 'none');
+    document.getElementById('scn-' + btn.dataset.scn).style.display = 'block';
+  });
+});
+
+// ---------- Chart.js global defaults ----------
+const cInk='#0F1B2E', cInk3='#1E3050', cTeal='#1F6F5C', cSienna='#B5591A', cClay='#92352A', cGold='#9C7A2E', cGrey='#9aa3b2';
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#5b6066';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.responsive = true;
+const grid = { color: 'rgba(15,27,46,0.08)' };
+const noGrid = { display:false };
+const legendBottom = { position:'bottom', labels:{ boxWidth:12, padding:12, font:{size:10.5} } };
+
+// 1. Demand vs capacity
+new Chart(document.getElementById('chartDemand'), {
+  type:'line',
+  data:{
+    labels:['2018','2022','2025','2026','2030','2035','2040','2045','2050','2055'],
+    datasets:[
+      {label:'Actual traffic (MPPA)', data:[18,21,22,23,null,null,null,null,null,null], borderColor:cInk, backgroundColor:cInk, tension:0, pointRadius:3, borderWidth:2.4},
+      {label:'Projected (MPPA)', data:[null,null,null,23,30,41,53,66,80,95], borderColor:cInk, borderDash:[6,4], tension:0.15, pointRadius:0, borderWidth:2.2},
+      {label:'Capacity, post-T3 (35 MPPA)', data:[35,35,35,35,35,35,35,35,35,35], borderColor:cSienna, borderDash:[2,3], pointRadius:0, borderWidth:1.6},
+      {label:'Absolute peak capacity (40 MPPA)', data:[40,40,40,40,40,40,40,40,40,40], borderColor:cClay, borderDash:[2,3], pointRadius:0, borderWidth:1.6}
+    ]
+  },
+  options:{ responsive:true, plugins:{legend:legendBottom}, scales:{ y:{ beginAtZero:true, grid, title:{display:true,text:'MPPA'} }, x:{ grid:noGrid } } }
+});
+
+// 2. Cost breakdown
+new Chart(document.getElementById('chartCosts'), {
+  type:'doughnut',
+  data:{
+    labels:['Land & R&R','Construction capex','Connectivity','Env. mitigation','Financing premium','O&M (lifecycle)','Agricultural loss','Wetland/ecosystem loss','Social transition'],
+    datasets:[{ data:[3400,24600,4800,650,3100,10200,1150,980,720],
+      backgroundColor:['#92352A','#0F1B2E','#1E3050','#B5591A','#5b6066','#3a4254','#C97A57','#D9A371','#A85C46'] }]
+  },
+  options:{ plugins:{legend:{position:'right', labels:{boxWidth:11,font:{size:10}}}}, cutout:'55%' }
+});
+
+// 3. Benefit breakdown
+new Chart(document.getElementById('chartBenefits'), {
+  type:'doughnut',
+  data:{
+    labels:['Aeronautical revenue','Cargo revenue','Non-aero & land monetisation','Employment income benefit','Tourism uplift','Industrial/FDI catalytic','Decongestion/time-savings','Tax revenue (net)'],
+    datasets:[{ data:[15800,3400,11200,13600,5100,12800,2300,5200],
+      backgroundColor:['#1F6F5C','#2E8B73','#4DA593','#7FC4AF','#0F1B2E','#1E3050','#9C7A2E','#5b6066'] }]
+  },
+  options:{ plugins:{legend:{position:'right', labels:{boxWidth:11,font:{size:10}}}}, cutout:'55%' }
+});
+
+// 4. Regional GSDP impact
+new Chart(document.getElementById('chartRegional'), {
+  type:'bar',
+  data:{ labels:['10-year','20-year','30-year'], datasets:[{ label:'Cumulative attributable GSDP impact (₹ cr)', data:[8500,34000,78000], backgroundColor:cTeal, borderRadius:4 }] },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, beginAtZero:true}, x:{grid:noGrid} } }
+});
+
+// 5. Jobs stacked
+new Chart(document.getElementById('chartJobs'), {
+  type:'bar',
+  data:{
+    labels:['Year 5','Year 15','Year 30'],
+    datasets:[
+      {label:'Construction (temporary)', data:[42000,12000,8000], backgroundColor:'#9aa3b2'},
+      {label:'Direct ops', data:[8000,40000,95000], backgroundColor:cInk},
+      {label:'Indirect', data:[6000,64000,152000], backgroundColor:cTeal},
+      {label:'Induced', data:[4000,32000,76000], backgroundColor:cSienna}
+    ]
+  },
+  options:{ plugins:{legend:legendBottom}, scales:{ x:{stacked:true, grid:noGrid}, y:{stacked:true, grid, beginAtZero:true} } }
+});
+
+// 6. Skill donut
+new Chart(document.getElementById('chartSkill'), {
+  type:'doughnut',
+  data:{ labels:['High-skilled','Mid-skilled','Low-skilled'], datasets:[{ data:[28,37,35], backgroundColor:[cInk,cTeal,cSienna] }] },
+  options:{ plugins:{legend:legendBottom}, cutout:'60%' }
+});
+
+// 7. Hub capacity comparison
+new Chart(document.getElementById('chartHub'), {
+  type:'bar',
+  data:{
+    labels:['Mumbai system','Chennai system\n(MAA+Parandur)','Delhi','Bengaluru','Hyderabad','Kochi'],
+    datasets:[{ label:'Ultimate planned capacity (MPPA)', data:[140,135,109,70,34,25],
+      backgroundColor:['#9aa3b2',cSienna,'#9aa3b2','#9aa3b2','#9aa3b2','#9aa3b2'], borderRadius:4 }]
+  },
+  options:{ indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{grid, beginAtZero:true}, y:{grid:noGrid} } }
+});
+
+// 8. Land price index
+new Chart(document.getElementById('chartLand'), {
+  type:'line',
+  data:{
+    labels:['2022\n(announce)','2023','2024','2025','2026\n(pre-shelving)','2026\n(post-shelving)'],
+    datasets:[{ label:'Indicative land price index (2022=100)', data:[100,135,190,260,280,140], borderColor:cSienna, backgroundColor:'rgba(181,89,26,0.12)', fill:true, tension:0.25, pointRadius:4, pointBackgroundColor:cSienna }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, beginAtZero:true}, x:{grid:noGrid} } }
+});
+
+// 9. Fiscal cumulative position
+new Chart(document.getElementById('chartFiscal'), {
+  type:'line',
+  data:{
+    labels:['Yr0','Yr5','Yr10','Yr15','Yr20','Yr25','Yr30','Yr40','Yr50'],
+    datasets:[{ label:'Cumulative net position, state exchequer (₹ cr)', data:[0,-9500,-16500,-9000,4000,18000,38000,95000,175000],
+      borderColor:cInk, backgroundColor:'rgba(15,27,46,0.08)', fill:true, tension:0.2, pointRadius:3 }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, title:{display:true,text:'₹ crore'}}, x:{grid:noGrid} } }
+});
+
+// 10. Environmental externalities
+new Chart(document.getElementById('chartEnviro'), {
+  type:'bar',
+  data:{
+    labels:['Agricultural loss','Wetland/ecosystem\n(conservative)','Wetland/ecosystem\n(upper bound)','Embodied carbon\n(excluded from ledger)'],
+    datasets:[{ data:[1150,980,3220,1125], backgroundColor:[cClay,cSienna,'#D9A371','#9aa3b2'], borderRadius:4 }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, beginAtZero:true, title:{display:true,text:'₹ crore, NPV'}}, x:{grid:noGrid} } }
+});
+
+// 11. Cost benchmarking
+new Chart(document.getElementById('chartBenchmark'), {
+  type:'bar',
+  data:{
+    labels:['Navi Mumbai','Parandur\n(headline figure)','Jewar / Noida','Parandur\n(panel re-estimate)','Istanbul'],
+    datasets:[{ data:[186,307,422,550,1012], backgroundColor:['#9aa3b2',cSienna,'#9aa3b2',cClay,'#9aa3b2'], borderRadius:4 }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, beginAtZero:true, title:{display:true,text:'₹ crore / MPPA'}}, x:{grid:noGrid} } }
+});
+
+// 12. Scenario NPV
+new Chart(document.getElementById('chartScenario'), {
+  type:'bar',
+  data:{
+    labels:['Optimistic','Base Case','Pessimistic'],
+    datasets:[{ label:'NPV (₹ cr)', data:[38640,19800,-21850],
+      backgroundColor:[cTeal, cInk, cClay], borderRadius:4 }]
+  },
+  options:{ plugins:{legend:{display:false}}, scales:{ y:{grid, title:{display:true,text:'₹ crore'}}, x:{grid:noGrid} } }
+});
+</script>
+</body>
+</html>
